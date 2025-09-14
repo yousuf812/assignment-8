@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="x-apple-disable-message-reformatting">
+  <title>Responsive Email (Raw CSS)</title>
+  <!--[if mso]>
+    <noscript>
+      <xml>
+        <o:OfficeDocumentSettings>
+          <o:AllowPNG/>
+          <o:PixelsPerInch>96</o:PixelsPerInch>
+        </o:OfficeDocumentSettings>
+      </xml>
+    </noscript>
+  <![endif]-->
+
+  <style>
+    /* Reset (safe for most clients) */
+    html, body { margin:0 !important; padding:0 !important; height:100% !important; width:100% !important; }
+    * { -ms-text-size-adjust:100%; -webkit-text-size-adjust:100%; }
+    table, td { mso-table-lspace:0pt !important; mso-table-rspace:0pt !important; }
+    table { border-spacing:0 !important; border-collapse:collapse !important; table-layout:fixed !important; margin:0 auto !important; }
+    img { -ms-interpolation-mode:bicubic; border:0; outline:none; text-decoration:none; display:block; height:auto; line-height:100%; }
+    a { text-decoration:none; }
+
+    /* Container widths */
+    .container { width:100% !important; max-width:600px !important; }
+
+    /* Utility classes (used inline + here) */
+    .px-24 { padding-left:24px !important; padding-right:24px !important; }
+    .py-16 { padding-top:16px !important; padding-bottom:16px !important; }
+    .py-24 { padding-top:24px !important; padding-bottom:24px !important; }
+    .text-center { text-align:center !important; }
+    .text-left { text-align:left !important; }
+    .stack { display:table !important; width:100% !important; }
+    .column { display:table-cell !important; vertical-align:top !important; }
+
+    /* Headings & text */
+    .h1 { font-size:28px; line-height:36px; font-weight:700; }
+    .h2 { font-size:20px; line-height:28px; font-weight:700; }
+    .body { font-size:16px; line-height:24px; color:#111827; }
+    .muted { color:#6b7280; }
+
+    /* Button base (also inlined for safety) */
+    .btn { display:inline-block; padding:14px 22px; border-radius:6px; font-weight:700; }
+
+    /* Responsive */
+    @media screen and (max-width: 600px) {
+      .mobile-center { text-align:center !important; }
+      .mobile-full { width:100% !important; display:block !important; }
+      .hide-sm { display:none !important; }
+      .px-24 { padding-left:16px !important; padding-right:16px !important; }
+      .h1 { font-size:24px !important; line-height:32px !important; }
+      .h2 { font-size:18px !important; line-height:26px !important; }
+      .body { font-size:15px !important; line-height:22px !important; }
+    }
+
+    /* Dark mode (limited support) */
+    @media (prefers-color-scheme: dark) {
+      body, .email-bg { background-color:#0b1220 !important; }
+      .card { background-color:#111827 !important; color:#e5e7eb !important; }
+      .body { color:#e5e7eb !important; }
+      .muted { color:#9ca3af !important; }
+    }
+  </style>
+</head>
+<body style="margin:0; padding:0; background-color:#f3f4f6;">
+
+  <!-- Preheader (hidden preview text) -->
+  <div style="display:none; max-height:0; overflow:hidden; font-size:1px; line-height:1px; color:#f3f4f6; opacity:0;">
+    A short summary of your email goes here to boost open rates.
+  </div>
+
+  <!-- Full width background table -->
+  <table role="presentation" width="100%" class="email-bg" style="background-color:#f3f4f6;" aria-hidden="true">
+    <tr>
+      <td align="center">
+
+        <!--[if mso]>
+        <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0"><tr><td>
+        <![endif]-->
+
+        <table role="presentation" class="container" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;">
+          <!-- Top spacer -->
+          <tr><td height="28" style="height:28px; line-height:28px; font-size:0;">&nbsp;</td></tr>
+
+          <!-- Logo -->
+          <tr>
+            <td class="px-24" align="left">
+              <a href="#" style="display:inline-block">
+                <img src="logo.jpg" width="140" height="32" alt="Company Logo" style="height:auto;">
+              </a>
+            </td>
+          </tr>
+
+          <!-- Hero card -->
+          <tr>
+            <td class="px-24" style="padding-top:16px;">
+              <table role="presentation" width="100%" class="card" style="background:#ffffff; border-radius:12px; overflow:hidden;">
+                <tr>
+                  <td>
+                    <img src="banner.jpg" width="600" alt="Hero banner" style="width:100%; max-width:600px; height:auto; display:block;">
+                  </td>
+                </tr>
+                <tr>
+                  <td class="py-24 px-24 body" style="font-family: -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; color:#111827;">
+                    <div class="h1" style="font-weight:700; font-size:28px; line-height:36px; margin:0 0 8px;">Welcome to Our Academy</div>
+                    <p style="margin:0 0 16px;">Thanks for joining us! Here's what's new this week across product updates, tips, and community highlights—made to look great on mobile, tablet, laptop, and desktop.</p>
+
+                    <!-- CTA button with VML fallback for Outlook -->
+                    <table role="presentation" cellpadding="0" cellspacing="0" border="0" class="mobile-center" style="margin:0;">
+                      <tr>
+                        <td align="left" class="mobile-center" style="padding-top:8px;">
+                          <!--[if mso]>
+                          <v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" href="#" style="height:44px;v-text-anchor:middle;width:200px;" arcsize="10%" stroke="f" fillcolor="#2563eb">
+                            <w:anchorlock/>
+                            <center style="color:#ffffff;font-family:Arial, sans-serif;font-size:16px;font-weight:bold;">Call to Action</center>
+                          </v:roundrect>
+                          <![endif]-->
+                          <!--[if !mso]><!-- -->
+                          <a class="btn" href="#" style="background-color:#2563eb; color:#ffffff; font-family: -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; font-size:16px; line-height:16px; font-weight:700; padding:14px 22px; border-radius:6px; display:inline-block;">Call to Action</a>
+                          <!--<![endif]-->
+                        </td>
+                      </tr>
+                    </table>
+
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Two-column section -->
+          <tr>
+            <td class="px-24" style="padding-top:16px;">
+              <table role="presentation" width="100%" class="card" style="background:#ffffff; border-radius:12px; overflow:hidden;">
+                <tr>
+                  <!-- Column 1 -->
+                  <td class="column" width="50%" style="width:50%; padding:20px; font-family:-apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;">
+                    <div class="h2" style="font-weight:700; font-size:20px; line-height:28px; margin:0 0 8px;">Product Update</div>
+                    <p class="body" style="margin:0 0 12px;">Short summary of a key feature or announcement. Keep it scannable and concise so it reads well on small screens.</p>
+                    <a href="#" style="font-weight:600; color:#2563eb;">Read more →</a>
+                  </td>
+                  <!-- Column 2 -->
+                  <td class="column" width="50%" style="width:50%; padding:20px; font-family:-apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;">
+                    <div class="h2" style="font-weight:700; font-size:20px; line-height:28px; margin:0 0 8px;">Tips & Tricks</div>
+                    <p class="body" style="margin:0 0 12px;">A helpful how‑to or resource your readers can apply right away. Link out to a full article or video.</p>
+                    <a href="#" style="font-weight:600; color:#2563eb;">Learn more →</a>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Stacked on mobile (3-up cards) -->
+          <tr>
+            <td class="px-24" style="padding-top:16px;">
+              <table role="presentation" width="100%" class="card" style="background:#ffffff; border-radius:12px; overflow:hidden;">
+                <tr>
+                  <td class="py-16" style="padding:16px 20px; font-family:-apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;">
+                    <div class="h2" style="font-weight:700; font-size:20px; line-height:28px; margin:0 0 4px;">From the Community</div>
+                    <p class="muted" style="margin:0; font-size:14px; line-height:20px; color:#6b7280;">Highlights you may have missed</p>
+                  </td>
+                </tr>
+                <tr>
+                  <td style="padding:0 12px 20px;">
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                      <tr>
+                        <td class="column" width="33.33%" style="padding:8px; width:33.33%;">
+                          <table role="presentation" width="100%" style="border:1px solid #e5e7eb; border-radius:10px; overflow:hidden;">
+                            <tr><td><img src="https://via.placeholder.com/600x400" width="176" alt="Card image" style="width:100%; height:auto;"></td></tr>
+                            <tr><td style="padding:12px; font-family:-apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; font-size:14px; line-height:20px;">A short caption for this highlight.</td></tr>
+                          </table>
+                        </td>
+                        <td class="column" width="33.33%" style="padding:8px; width:33.33%;">
+                          <table role="presentation" width="100%" style="border:1px solid #e5e7eb; border-radius:10px; overflow:hidden;">
+                            <tr><td><img src="https://via.placeholder.com/600x400" width="176" alt="Card image" style="width:100%; height:auto;"></td></tr>
+                            <tr><td style="padding:12px; font-family:-apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; font-size:14px; line-height:20px;">Another quick description to tease content.</td></tr>
+                          </table>
+                        </td>
+                        <td class="column" width="33.33%" style="padding:8px; width:33.33%;">
+                          <table role="presentation" width="100%" style="border:1px solid #e5e7eb; border-radius:10px; overflow:hidden;">
+                            <tr><td><img src="https://via.placeholder.com/600x400" width="176" alt="Card image" style="width:100%; height:auto;"></td></tr>
+                            <tr><td style="padding:12px; font-family:-apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; font-size:14px; line-height:20px;">One more item—great for events or posts.</td></tr>
+                          </table>
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Footer -->
+          <tr>
+            <td class="px-24" style="padding-top:16px; padding-bottom:28px;">
+              <table role="presentation" width="100%" class="card" style="background:#ffffff; border-radius:12px;">
+                <tr>
+                  <td class="py-16 px-24" style="padding:16px 24px; font-family:-apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;">
+                    <p class="body" style="margin:0 0 6px; font-size:14px; line-height:20px; color:#6b7280;">
+                      You are receiving this email because you signed up at our website.
+                    </p>
+                    <p class="body" style="margin:0 0 12px; font-size:14px; line-height:20px; color:#6b7280;">
+                      <a href="#" style="color:#2563eb;">Unsubscribe</a> · <a href="#" style="color:#2563eb;">Manage preferences</a>
+                    </p>
+                    <p class="body" style="margin:0; font-size:12px; line-height:18px; color:#9ca3af;">
+                      © 2020-2025 Yousuf learning Academy, Debhata, Satkhira.
+                    </p>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+        </table>
+
+        <!--[if mso]></td></tr></table><![endif]-->
+
+      </td>
+    </tr>
+  </table>
+
+  <!-- Mobile stacking helpers (fallback where media queries unsupported) -->
+  <div style="display:none; white-space:nowrap; font:15px monospace; line-height:0;">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;</div>
+</body>
+</html>
